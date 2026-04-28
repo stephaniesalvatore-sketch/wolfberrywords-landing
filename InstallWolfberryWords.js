@@ -1,30 +1,27 @@
 // WolfberryWords Installer
 // 1. Open Scriptable and tap +
-// 2. Paste this entire script
-// 3. Name it Install WolfberryWords
-// 4. Tap Run (the triangle button)
+// 2. Paste this entire script into the new file
+// 3. Tap the Run button (the triangle at the bottom)
+// 4. WolfberryWords will appear in your script list automatically
 
 const url = "https://raw.githubusercontent.com/stephaniesalvatore-sketch/wolfberrywords-widget/refs/heads/main/WolfberryWords.js";
 
 try {
   const req = new Request(url);
   const code = await req.loadString();
-  
-  // Save as WolfberryWordsNew so we don't overwrite existing script
   const fm = FileManager.iCloud();
-  const path = fm.documentsDirectory() + "/WolfberryWordsNew.js";
-  fm.writeString(path, code);
-  
+  fm.writeString(fm.documentsDirectory() + "/WolfberryWords.js", code);
+
   const alert = new Alert();
-  alert.title = "Success!";
-  alert.message = "WolfberryWordsNew installed. First 50 chars: " + code.substring(0, 50);
-  alert.addAction("OK");
+  alert.title = "WolfberryWords Installed!";
+  alert.message = "Go to your home screen, long-press, tap Edit, tap Add Widget, search Scriptable, swipe left to the rectangle shape, tap Add Widget, then tap the widget and select WolfberryWords and Run Script.";
+  alert.addAction("Got it!");
   await alert.present();
-  
+
 } catch(e) {
   const alert = new Alert();
-  alert.title = "Error";
-  alert.message = e.message;
+  alert.title = "Something went wrong";
+  alert.message = "Please DM @WolfberryWords on Instagram for help. Error: " + e.message;
   alert.addAction("OK");
   await alert.present();
 }
